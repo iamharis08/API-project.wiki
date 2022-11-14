@@ -1,186 +1,1476 @@
-# Welcome to Module 5 Project
+# AirBnB Clone
 
-![React and Redux Logos](https://miro.medium.com/max/800/1*meCFnZ5MK_7Fu1ogYfBvNQ.png)
-> Guidelines for competing this project week!
+## Database Schema Design
 
-## Overview
-The Mod 5 Project is meant to assess your abilities to complete a frontend utilizing React, Redux, your Mod 4 custom API as the backend, JSX/HTML, and CSS in a week's time. All of these brought together for your *first full-stack project*! 🎉
-This project will be in your portfolio for showcasing your skills to future employers and recruiters. The aim is to have 4 features eventually (after graduation) but for this week the minimum to complete is **2 core features**. 
-> If you start extra features, keep them on a separate branch until they are completed with full functionality. Incomplete features will need to be commented out for presentation and grading. 
+![image](https://user-images.githubusercontent.com/76670635/197643759-d4a53534-599f-4db5-880c-109b53bc4c31.png)
 
-Everyone will have a staff member as their project advisor. Project Advisors will be leading standups every day with their group during Week 16 Project Week, where they keep track of your progress. You will be added to a team Slack channel with your project advisor before EOD Friday.
-Presentations with your team and grading will occur on Monday morning, Week 17. By completing this project, you will officially be a **full-stack developer**! 
+## API Documentation
 
-![Bill Nye happy computer gif](https://media0.giphy.com/media/l3nWqD4ViFej9REAw/giphy.gif?cid=ecf05e47igpzk6ql1l16cjebsutwhnpzsrfllbidrgvcjwg2&rid=giphy.gif&ct=g)
-> Be aware that this is a living document and subject to updates and is not a comprehensive list--should be supplemented by reading the materials on aA Open. 
+## USER AUTHENTICATION/AUTHORIZATION
 
-# Phase 1 - Authenticate Me & Project Proposals
-Friday's homework had you start working on Authenticate Me Frontend. 
-You will be continuing with the clone site you made in the Mod 4 backend project. Please read the **React Solo Project Expectations**, along with the other materials, on AAO. 
-Please fill out and submit this [Mod 5 Project Proposal | Google Form](https://forms.gle/uz93a7oghJDgeGJY7) by Monday. 
-The fields it requires is:
-```md
-1. Clone: AirBnb or MeetUp
-2. Project Name: CloneBnB
-3. Github Repo Link: http://github.com/your-github-user/your-project-repo/
-4. Github Wiki Link: http://github.com/your-github-user/your-project-repo/wiki (with the wiki pages complete)
-5. Live Link: https://name-of-app.herokuapp.com
-6. Scorecard Link: https://docs.google.com/scorecard... (please see below for the link to create your scorecard)
-```
-### Scorecard Link
-Please create a scorecard for your project to submit in the proposal!
-#### [Mod 5 Scorecard](https://docs.google.com/spreadsheets/d/1f3zBqm5YVQt2hBFq7NwHCByDobCcCkg85poZsqfiHWU/edit?usp=sharing)
-1.  *File* > *Make a Copy*.
-2. Fill out the top right section, from *Developer* to *Live Link*, as you get the information!
+### All endpoints that require authentication
 
-By Monday, you are expected to have completed Authenticate Me Frontend. This needs to be approved by your project advisor before you are allowed to move on to your features. 
-# Phase 2: Project Time!
-## Standups vs Question Asking
-### Standups 
-Standups usually occur during the mornings and before lunch, but the exact times will be posted on your team's slack channel by your project advisor. This is a time for us to see where you are at currently in your project and to see if you are reaching the goals you give yourself. An important skill to learn is prioritization and pacing.
+All endpoints that require a current user to be logged in.
 
-During your turn, share your screen (both code and the actual site) and discuss what you worked on the day before, what you will work on today, and any blockers you are currently having. On Monday, staff will want you to demonstrate that your authentication is all working correctly. Throughout the week, you may be asked to demonstrate CRUD functionality for your features, too. 
+* Request: endpoints that require authentication
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-**An important aspect of standups is that this is not a time for debugging.** We have a limited amount of time to make sure we get a read on everyone. Project advisors might have some quick advice about where a problem is most likely arising but you will be asked to formulate a good question to post on your online-questions channel.
+    ```json
+    {
+      "message": "Authentication required",
+      "statusCode": 401
+    }
+    ```
 
-### What is a good question?
-> "The effectiveness of being a Software Engineer can be proportional to your ability to ask effective questions." -- AAO
+### All endpoints that require proper authorization
 
-This is probably the most important skill we try to teach you here at App Academy. Being able to articulate what is occurring, what you actually want to occur, and what you have narrowed down... will help you become a highly sought after programmer. 
+All endpoints that require authentication and the current user does not have the
+correct role(s) or permission(s).
 
-Functionally, here in Mod 5, there is a lot of interacting parts (Between React, JSX, CSS, Redux, your backend... etc.)  so debugging can be a lengthy process. For staff to be able to effectively assist everyone with problems, we need as much context given to us and groundwork already completed.
-**By groundwork we mean:**
-1. **Have you console.logged any variables/data you are dealing with?** 
-	- Is it what you expected it to be? The right type? The right content?
-2. **Have you narrowed down where the problem is happening in code? (Follow the dataflow!)**
-	- Example: you're not getting the right data in your thunk.
-		- So, go check your dispatch and payload in your component.
-		- *Console.log that you are getting the expected data in every step of the process.*
-	- Also narrowing down by commenting out code until an error goes away. So now you know it must be occurring around that code somewhere!
+* Request: endpoints that require proper authorization
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-When you are writing a good question, include all this context. And a good thing to follow is this good question format below ⤵
-### Good Question Format:
-- [ ]   **What you are working on?**
-- [ ]   **A description of the problem.**
-    -   _What is occurring right now?_
-    -   _What are you trying to achieve?_
-- [ ]   **What error messages are you getting?**
-	- Check all the places! On the backend server, frontend/browser consoles.
-- [ ]  **Relevant screenshots of code and error messages**
-	-  Include explanations of these screenshots, especially if its a large screenshot.
-	- Please follow Slack etiquette and include screenshots in the same message/thread.
-		- If you accidentally submit before adding screenshots, please post them within the thread of your original message.
-- [ ]  **The debugging process you’ve done so far**  (Follow your data flow!).
-- [ ] **Push your code to a branch on Github** 
-	- Give us the link/name of the specific branch
-	- Make sure to include component/function/file names in your question so we know where to look. 
+    ```json
+    {
+      "message": "Forbidden",
+      "statusCode": 403
+    }
+    ```
 
-> Helpful Links: 
-> - [Format Your Slack Messages](https://slack.com/help/articles/202288908-Format-your-messages)
-> - [How to Take Screenshots](https://github.com/flow-state-15/mod-5-extra-resources/blob/main/resources/how-to-screenshots-and-formatting.md#how-to-take-screenshots-and-format-code-on-slack)
-### Lecture Questions Emoji System
+### Get the Current User
 
-Because the staff are asked to answer questions asynchronously when possible, staff will use slack reaction emojis to communicate the status of your question.
+Returns the information about the current user that is logged in.
 
-## 👀
-The eyeballs mean the TA's are aware of the question and are looking into it / discussing it in the Staff Room. There may be other questions ahead of yours and it may take time to resolve the question based on the complexity of the problem and how clear the question was, if screenshots or commits were provided etc.
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/session
+  * Body: none
 
-## ✅
-The green check means that a TA or the student has confirmed that the question has been resolved. If this isn't correct tag one of staff in the thread or re-post the question.
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-## ☑️
-The gray or blue check means the question seems to have been resolved by a TA or other student but is awaiting some form of confirmation.
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith"
+    }
+    ```
 
--------------------------
+### Log In a User
 
-# Feature CRUD
-### For your first feature:
-> AirBnB first feature must be **Spots**. Meetup first feature must be **Groups**. 
-- [ ] Must be a place to CREATE!
-- [ ] Must be a place to READ! 
-- [ ] Must be a place to UPDATE!
-	- *Hint:* will be similar to your CREATE (in styling, validations, etc.)
-	- *you don't need to let user's edit the photo(s)--you can leave that input out.* 
-- [ ] Must be a way to DELETE!
+Logs in a current user with valid credentials and returns the current user's
+information.
 
-### For your second feature:
-- [ ] Must be a place to CREATE!
-- [ ] Must be a place to READ! 
-- [ ] UPDATE is not required for this feature
-- [ ] Must be a way to DELETE!
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/session
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-# AirBnB
-![Airbnb logo banner](https://storage.googleapis.com/kaggle-competitions/kaggle/4651/media/airbnb_banner.png) 
-> See AAO "React Project Assessment > Project List" for list of approved features for AirBnB. 
-### Basic Pages Needed
- - Home Page
- - Spot Details Page
- - Create Spot Page or Modal
- - Edit Spot Page or Modal
- ### Modals Needed
- - Sign Up Modal
- - Log In Modal
- 
-### Extra Pages & Modals
-> Not required to pass but good to have eventually!
-- Profile Page
-	- User's Reviews
-	- User's Spots
-	- User's Bookings
-- Create Review as Modal
-- 404 Page
+    ```json
+    {
+      "credential": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
 
-## Forms:
-> Some advice on specific features
-#### Spots
-- **Edit form doesn't need to include the option to edit the previewImage.**
- - **Longitude and Latitude don't need to be input fields**
-	 - Regular users aren't going to know this information; its usually an external map API that would be able to calculate these from address input. 
-	 - For now, sending a hardcoded/default value to your backend will suffice the requirement. 
-	 - Later it would be great to refactor and implement something like Google Maps API into your project to replace the hardcoded data.
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-# Meetup
-![meetup logo banner](https://img.freepik.com/vector-premium/concepto-meetup-colegas-empresarios-personajes-empleados-empresa-pausa-cafe-personas-que-comunican-charlan-pasan-tiempo-libre-juntos-discuten-cuestiones-laborales-ilustracion-vectorial-dibujos-animados_87771-14282.jpg)
-> See AAO "React Project Assessment > Project List" for list of approved features for Meetup. 
-### Basic Pages Needed
- - Splash Page
- - Home Page
-	 - Tab for viewing list of groups
-	 - If events is your second feature, tab for viewing list of events
-	 - *see actual Meetup site to visualize the tabs* 
- - Group Details Page
- - Create Group Page or Modal
- - Edit Group Page or Modal
- - Event Details Page (if events is your second feature)
- - Create Event Page or Modal (if applicable)
- - Edit Event Page or Modal (if applicable) 
- ### Modals Needed
-  - Sign Up Modal
- - Log In Modal
- ### Extra Pages & Modals
- > Not required to pass but good to have eventually!
-- Profile Page
-	- User's Created Groups
-	- User's Events
-	- User's RSVPs
-	- User's Joined Groups
-- Create Modal for second feature
-- 404 Page
-## Forms:
-> Some advice on specific features
-#### Groups
-- **Edit form doesn't need to include the option to edit the previewImage.**
-- **Meetup has a multi-step create form for groups. You do NOT need a multi-step form.** You are allowed to put all the input fields on one page. 
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "token": ""
+    }
+    ```
 
-------------------------------------
+* Error Response: Invalid credentials
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-## General Advice
- - If you cannot view a part of your clone site because you would have to pay (like reviewing a spot or creating a group)
-	 - It does not have to be accurate to the site! Please copy the styling and format from the forms and pages you can see.
-- NPM packages must be approved by your project advisor. 
-- CSS frameworks are not allowed. 
+    ```json
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
 
-## Helpful Links
-- [GitHub README and Wiki Guidelines](https://github.com/flow-state-15/mod-5-extra-resources/blob/main/project-week/github-README-and-wiki-guidelines.md)
-- [Whit's CSS Tips](https://docs.google.com/document/d/1VkeCDf12jokoTdriQycheyfnlfdc-qypDXsxCO5tqNk/edit?usp=sharing)
-- [Helpful Heroku Tips](https://github.com/whitnessme/helpful-heroku-tips)
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "credential": "Email or username is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/users
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "password": "secret password"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "token": ""
+    }
+    ```
+
+* Error response: User already exists with the specified email
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "email": "User with that email already exists"
+      }
+    }
+    ```
+
+* Error response: User already exists with the specified username
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "statusCode": 403,
+      "errors": {
+        "username": "User with that username already exists"
+      }
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Invalid email",
+        "username": "Username is required",
+        "firstName": "First Name is required",
+        "lastName": "Last Name is required"
+      }
+    }
+    ```
+
+## SPOTS
+
+### Get all Spots
+
+Returns all the spots.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/spots
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Spots": [
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "123 Disney Lane",
+          "city": "San Francisco",
+          "state": "California",
+          "country": "United States of America",
+          "lat": 37.7645358,
+          "lng": -122.4730327,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "price": 123,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "avgRating": 4.5,
+          "previewImage": "image url"
+        }
+      ]
+    }
+    ```
+
+### Get all Spots owned by the Current User
+
+Returns all the spots owned (created) by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/spots/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Spots": [
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "123 Disney Lane",
+          "city": "San Francisco",
+          "state": "California",
+          "country": "United States of America",
+          "lat": 37.7645358,
+          "lng": -122.4730327,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "price": 123,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "avgRating": 4.5,
+          "previewImage": "image url"
+        }
+      ]
+    }
+    ```
+
+### Get details of a Spot from an id
+
+Returns the details of a spot specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/spots/:spotId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "ownerId": 1,
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "price": 123,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36" ,
+      "numReviews": 5,
+      "avgStarRating": 4.5,
+      "SpotImages": [
+        {
+          "id": 1,
+          "url": "image url",
+          "preview": true
+        },
+        {
+          "id": 2,
+          "url": "image url",
+          "preview": false
+        }
+      ],
+      "Owner": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Spot
+
+Creates and returns a new spot.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/spots
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "price": 123
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "ownerId": 1,
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "price": 123,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "lat": "Latitude is not valid",
+        "lng": "Longitude is not valid",
+        "name": "Name must be less than 50 characters",
+        "description": "Description is required",
+        "price": "Price per day is required"
+      }
+    }
+    ```
+
+### Add an Image to a Spot based on the Spot's id
+
+Create and return a new image for a spot specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/spots/:spotId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Edit a Spot
+
+Updates and returns an existing spot.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/spots/:spotId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "price": 123
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "ownerId": 1,
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "price": 123,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "lat": "Latitude is not valid",
+        "lng": "Longitude is not valid",
+        "name": "Name must be less than 50 characters",
+        "description": "Description is required",
+        "price": "Price per day is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Spot
+
+Deletes an existing spot.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/spots/:spotId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## REVIEWS
+
+### Get all Reviews of the Current User
+
+Returns all the reviews written by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/reviews/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "spotId": 1,
+          "review": "This was an awesome spot!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Spot": {
+            "id": 1,
+            "ownerId": 1,
+            "address": "123 Disney Lane",
+            "city": "San Francisco",
+            "state": "California",
+            "country": "United States of America",
+            "lat": 37.7645358,
+            "lng": -122.4730327,
+            "name": "App Academy",
+            "price": 123,
+            "previewImage": "image url"
+          },
+          "ReviewImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+
+### Get all Reviews by a Spot's id
+
+Returns all the reviews that belong to a spot specified by id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/spots/:spotId/reviews
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "spotId": 1,
+          "review": "This was an awesome spot!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "ReviewImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }
+          ],
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Review for a Spot based on the Spot's id
+
+Create and return a new review for a spot specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/spots/:spotId/reviews
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "review": "This was an awesome spot!",
+      "stars": 5,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "spotId": 1,
+      "review": "This was an awesome spot!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5",
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Review from the current user already exists for the Spot
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already has a review for this spot",
+      "statusCode": 403
+    }
+    ```
+
+### Add an Image to a Review based on the Review's id
+
+Create and return a new image for a review specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/reviews/:reviewId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url"
+    }
+    ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Cannot add any more images because there is a maximum of 10
+  images per resource
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Maximum number of images for this resource was reached",
+      "statusCode": 403
+    }
+    ```
+
+### Edit a Review
+
+Update and return an existing review.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/reviews/:reviewId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "review": "This was an awesome spot!",
+      "stars": 5,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "spotId": 1,
+      "review": "This was an awesome spot!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5",
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Review
+
+Delete an existing review.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/reviews/:reviewId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## BOOKINGS
+
+### Get all of the Current User's Bookings
+
+Return all the bookings that the current user has made.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/bookings/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "id": 1,
+          "spotId": 1,
+          "Spot": {
+            "id": 1,
+            "ownerId": 1,
+            "address": "123 Disney Lane",
+            "city": "San Francisco",
+            "state": "California",
+            "country": "United States of America",
+            "lat": 37.7645358,
+            "lng": -122.4730327,
+            "name": "App Academy",
+            "price": 123,
+            "previewImage": "image url"
+          },
+          "userId": 2,
+          "startDate": "2021-11-19",
+          "endDate": "2021-11-20",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get all Bookings for a Spot based on the Spot's id
+
+Return all the bookings for a spot specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/spots/:spotId/bookings
+  * Body: none
+
+* Successful Response: If you ARE NOT the owner of the spot.
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "spotId": 1,
+          "startDate": "2021-11-19",
+          "endDate": "2021-11-20"
+        }
+      ]
+    }
+    ```
+
+* Successful Response: If you ARE the owner of the spot.
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "User": {
+            "id": 2,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "id": 1,
+          "spotId": 1,
+          "userId": 2,
+          "startDate": "2021-11-19",
+          "endDate": "2021-11-20",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Booking from a Spot based on the Spot's id
+
+Create and return a new booking from a spot specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Spot must NOT belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/spots/:spotId/bookings
+  * Body:
+
+    ```json
+    {
+      "startDate": "2021-11-19",
+      "endDate": "2021-11-20"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "spotId": 1,
+      "userId": 2,
+      "startDate": "2021-11-19",
+      "endDate": "2021-11-20",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "endDate": "endDate cannot be on or before startDate"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Booking conflict
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Sorry, this spot is already booked for the specified dates",
+      "statusCode": 403,
+      "errors": {
+        "startDate": "Start date conflicts with an existing booking",
+        "endDate": "End date conflicts with an existing booking"
+      }
+    }
+    ```
+
+### Edit a Booking
+
+Update and return an existing booking.
+
+* Require Authentication: true
+* Require proper authorization: Booking must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/bookings/:bookingId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "startDate": "2021-11-19",
+      "endDate": "2021-11-20"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "spotId": 1,
+      "userId": 2,
+      "startDate": "2021-11-19",
+      "endDate": "2021-11-20",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "endDate": "endDate cannot come before startDate"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Booking with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Booking couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Can't edit a booking that's past the end date
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Past bookings can't be modified",
+      "statusCode": 403
+    }
+    ```
+
+* Error response: Booking conflict
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Sorry, this spot is already booked for the specified dates",
+      "statusCode": 403,
+      "errors": {
+        "startDate": "Start date conflicts with an existing booking",
+        "endDate": "End date conflicts with an existing booking"
+      }
+    }
+    ```
+
+### Delete a Booking
+
+Delete an existing booking.
+
+* Require Authentication: true
+* Require proper authorization: Booking must belong to the current user or the
+  Spot must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/bookings/:bookingId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Booking with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Booking couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Bookings that have been started can't be deleted
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bookings that have been started can't be deleted",
+      "statusCode": 403
+    }
+    ```
+
+## IMAGES
+
+### Delete a Spot Image
+
+Delete an existing image for a Spot.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/spot-images/:imageId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Spot Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot Image couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Review Image
+
+Delete an existing image for a Review.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/review-images/:imageId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Review Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review Image couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Add Query Filters to Get All Spots
+
+Return spots filtered by query parameters.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/spots
+  * Query Parameters
+    * page: integer, minimum: 1, maximum: 10, default: 1
+    * size: integer, minimum: 1, maximum: 20, default: 20
+    * minLat: decimal, optional
+    * maxLat: decimal, optional
+    * minLng: decimal, optional
+    * maxLng: decimal, optional
+    * minPrice: decimal, optional, minimum: 0
+    * maxPrice: decimal, optional, minimum: 0
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Spots":[
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "123 Disney Lane",
+          "city": "San Francisco",
+          "state": "California",
+          "country": "United States of America",
+          "lat": 37.7645358,
+          "lng": -122.4730327,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "price": 123,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "previewImage": "image url"
+        }
+      ],
+      "page": 2,
+      "size": 25
+    }
+    ```
+
+* Error Response: Query parameter validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "page": "Page must be greater than or equal to 1",
+        "size": "Size must be greater than or equal to 1",
+        "maxLat": "Maximum latitude is invalid",
+        "minLat": "Minimum latitude is invalid",
+        "minLng": "Maximum longitude is invalid",
+        "maxLng": "Minimum longitude is invalid",
+        "minPrice": "Maximum price must be greater than or equal to 0",
+        "maxPrice": "Minimum price must be greater than or equal to 0"
+      }
+    }
+    ```
